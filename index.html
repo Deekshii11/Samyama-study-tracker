@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#35483F" />
+  <meta name="description" content="SAMYAMA — The Art of Intentional Growth. A mindful personal study planner." />
+  <title>SAMYAMA | The Art of Intentional Growth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page-link="dashboard" aria-label="SAMYAMA dashboard">
+        <span class="brand-mark">सं</span>
+        <span class="brand-name">SAMYAMA<small>The Art of Intentional Growth</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page-link="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-link" data-page-link="practice"><span class="nav-icon">＋</span>Add Practice</button>
+        <button class="nav-link" data-page-link="history"><span class="nav-icon">▤</span>Study History</button>
+        <button class="nav-link" data-page-link="wisdom"><span class="nav-icon">✧</span>Wisdom Nuggets</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-flower">❋</span>
+          <p>Small, intentional steps create lasting progress.</p>
+          <span class="note-sanskrit">अभ्यास · संयम</span>
+        </div>
+        <div class="sidebar-footer">LEARN · PRACTISE · REFLECT · GROW</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>SAMYAMA</span><span class="crumb-divider">/</span><strong id="pageTitle">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <span class="avatar">S</span>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <!-- DASHBOARD -->
+        <div class="samayama-hero">
+  <div class="hero-content">
+    <p class="eyebrow">✦ YOUR PERSONAL LEARNING SPACE</p>
+    <h1id="welcomeHeading">A little progress, every day.</h1>
+    <p class="hero-description">
+      Learning is not a race. It is a practice of patience,
+      curiosity and intentional growth.
+    </p>
+    <button class="btn btn-primary" data-page-link="practice">
+      ＋ Log study session
+    </button>
+    <div class="hero-mantra">अभ्यास · धैर्य · संयम</div>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-art-circle"></div>
+    <svg viewBox="0 0 220 240">
+      <path d="M108 225 C105 175 118 130 105 70"
+        fill="none" stroke="#777B68" stroke-width="2.5"/>
+      <path d="M108 170 C65 165 45 135 48 105 C83 111 106 135 108 170Z"
+        fill="#A3A58B"/>
+      <path d="M111 140 C145 130 163 103 157 77 C129 84 112 109 111 140Z"
+        fill="#777B68"/>
+      <path d="M105 105 C72 88 69 56 88 35 C111 55 116 82 105 105Z"
+        fill="#A87960"/>
+      <path d="M109 190 C140 186 165 164 168 140 C139 144 117 163 109 190Z"
+        fill="#A3A58B"/>
+    </svg>
+    <span class="hero-art-caption">Grow at your own rhythm.</span>
+  </div>
+</div><section class="page active" id="page-dashboard">
+          <div>
+            <div>
+              <p class="eyebrow">YOUR LEARNING SPACE</p>
+              <h1 id="welcomeHeading">A little progress, every day.</h1>
+              <p class="muted">Build consistency through focused and intentional practice.</p>
+            </div>
+            <button class="btn btn-primary" data-page-link="practice">＋ Log study session</button>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">STUDY HOURS</span><span class="stat-symbol">◷</span></div>
+              <div class="stat-value" id="statHours">0h 0m</div>
+              <div class="stat-foot">Last 7 days</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">STUDY SESSIONS</span><span class="stat-symbol">▤</span></div>
+              <div class="stat-value" id="statSessions">0</div>
+              <div class="stat-foot">Total recorded sessions</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">WEEKLY GOAL</span><span class="stat-symbol">◎</span></div>
+              <div class="stat-value" id="statGoal">0%</div>
+              <div class="stat-foot" id="goalFoot">0 of 10 hours completed</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">FOCUS AREA</span><span class="stat-symbol">✧</span></div>
+              <div class="stat-value stat-subject" id="statWeakest">—</div>
+              <div class="stat-foot">Lowest average confidence</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">YOUR STUDY PATTERNS</p><h2>Subject-wise progress</h2></div>
+                <span class="panel-tag">All recorded sessions</span>
+              </div>
+              <div id="subjectChart" class="subject-chart">
+                <div class="empty-chart">Your subject breakdown will appear here after you log a study session.</div>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot forest"></i>Study time by subject</span></div>
+            </article>
+
+            <article class="panel goal-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">AIM WITH INTENTION</p><h2>Weekly goal</h2></div>
+                <span class="goal-icon">◎</span>
+              </div>
+              <div class="goal-number"><strong id="goalHoursDone">0</strong><span id="goalHoursTotal">/ 10 hrs</span></div>
+              <div class="progress-track"><div class="progress-fill" id="goalProgressBar"></div></div>
+              <p class="goal-caption" id="goalCaption">Your weekly progress starts with one session.</p>
+              <form id="goalForm" class="goal-form">
+                <label for="weeklyGoal">Weekly target (hours)</label>
+                <div class="goal-input-row"><input type="number" id="weeklyGoal" min="1" max="168" step="1" value="10" required /><button class="btn btn-small btn-outline" type="submit">Update</button></div>
+              </form>
+            </article>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <article class="panel alerts-panel">
+              <div class="panel-heading"><div><p class="eyebrow">A GENTLE CHECK-IN</p><h2>Smart alerts</h2></div><span class="panel-tag">Updates with your data</span></div>
+              <div id="alertsList" class="alerts-list"></div>
+            </article>
+            <article class="panel recent-panel">
+              <div class="panel-heading"><div><p class="eyebrow">LOOK BACK</p><h2>Recent practice</h2></div><button class="text-button" data-page-link="history">View history →</button></div>
+              <div id="recentList" class="recent-list"></div>
+            </article>
+          </div>
+
+          <article class="wisdom-strip">
+            <div class="wisdom-art" aria-hidden="true">❋</div>
+            <div><p class="eyebrow">A THOUGHT TO CARRY</p><h2 id="dailyWisdomTitle">Abhyāsa · अभ्यास</h2><p id="dailyWisdomText">Progress is built through steady, repeated practice.</p></div>
+            <button class="text-button" data-page-link="wisdom">Explore wisdom →</button>
+          </article>
+        </section>
+
+        <!-- ADD / EDIT PRACTICE -->
+        <section class="page" id="page-practice">
+          <div class="page-heading">
+            <div><p class="eyebrow">MAKE YOUR EFFORT VISIBLE</p><h1 id="practiceHeading">Log a study session</h1><p class="muted">Record what you practised and how confident you felt.</p></div>
+          </div>
+          <div class="form-layout">
+            <article class="panel form-panel">
+              <form id="studyForm" novalidate>
+                <input type="hidden" id="entryId" />
+                <div class="form-field">
+                  <label for="studyDate">Date <span class="required">*</span></label>
+                  <input type="date" id="studyDate" required />
+                  <small class="field-hint">Choose the day you studied. Future dates are not accepted.</small>
+                  <small class="field-error" id="dateError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="studySubject">Subject <span class="required">*</span></label>
+                  <input type="text" id="studySubject" maxlength="50" placeholder="e.g. Economics" required />
+                  <small class="field-error" id="subjectError"></small>
+                </div>
+                <div class="form-field">
+                  <label for="studyMinutes">Time studied (minutes) <span class="required">*</span></label>
+                  <input type="number" id="studyMinutes" min="1" max="1440" step="1" placeholder="e.g. 45" required />
+                  <small class="field-hint">Enter a positive whole number, up to 1,440 minutes.</small>
+                  <small class="field-error" id="minutesError"></small>
+                </div>
+                <fieldset class="form-field confidence-field">
+                  <legend>How confident do you feel? <span class="required">*</span></legend>
+                  <p class="field-hint">1 = Need more practice · 5 = Very confident</p>
+                  <div class="rating-options" role="radiogroup" aria-label="Confidence rating">
+                    <label><input type="radio" name="confidence" value="1"><span>1</span></label>
+                    <label><input type="radio" name="confidence" value="2"><span>2</span></label>
+                    <label><input type="radio" name="confidence" value="3"><span>3</span></label>
+                    <label><input type="radio" name="confidence" value="4"><span>4</span></label>
+                    <label><input type="radio" name="confidence" value="5"><span>5</span></label>
+                  </div>
+                  <small class="field-error" id="confidenceError"></small>
+                </fieldset>
+                <div class="form-actions"><button class="btn btn-primary" type="submit" id="saveEntryBtn">Save study session</button><button class="btn btn-quiet" type="button" id="cancelEditBtn">Clear</button></div>
+                <p class="form-message" id="formMessage" role="status"></p>
+              </form>
+            </article>
+            <aside class="form-aside">
+              <div class="aside-illustration">✧</div>
+              <h2>Consistency over intensity.</h2>
+              <p>A short, focused session is still meaningful practice. Record it honestly; the dashboard will help you notice patterns over time.</p>
+              <div class="aside-rule"></div>
+              <span class="note-sanskrit">अभ्यासेन तु कौन्तेय</span>
+              <small>Bhagavad Gita 6.35 refers to practice as one means of steadying the mind.</small>
+            </aside>
+          </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="page" id="page-history">
+          <div class="page-heading">
+            <div><p class="eyebrow">YOUR LEARNING RECORD</p><h1>Study history</h1><p class="muted">Review, search and manage your recorded sessions.</p></div>
+            <button class="btn btn-primary" data-page-link="practice">＋ Add session</button>
+          </div>
+          <article class="panel history-panel">
+            <div class="filter-row">
+              <div class="search-wrap"><span>⌕</span><input type="search" id="historySearch" placeholder="Search by subject..." aria-label="Search by subject" /></div>
+              <label class="filter-label">From <input type="date" id="filterFrom" /></label>
+              <label class="filter-label">To <input type="date" id="filterTo" /></label>
+              <button class="btn btn-small btn-outline" id="clearFilters">Clear filters</button>
+            </div>
+            <div class="history-summary" id="historySummary">0 study sessions</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Subject</th><th>Duration</th><th>Confidence</th><th>Actions</th></tr></thead>
+                <tbody id="historyBody"><tr><td colspan="5" class="table-empty">No study sessions yet. Add your first session to begin.</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- WISDOM -->
+        <section class="page" id="page-wisdom">
+          <div class="page-heading">
+            <div><p class="eyebrow">TRADITIONS THAT INSPIRE PRACTICE</p><h1>Wisdom Nuggets</h1><p class="muted">Small ideas from Indian knowledge traditions, connected to everyday learning.</p></div>
+          </div>
+          <div class="wisdom-grid">
+            <article class="wisdom-card featured-wisdom"><span class="wisdom-symbol">अ</span><p class="eyebrow">SANSKRIT · PRACTICE</p><h2>Abhyāsa <span>अभ्यास</span></h2><p>Abhyāsa means sustained or repeated practice. In the Bhagavad Gita (6.35), practice is discussed as a way to steady a restless mind.</p><div class="application"><strong>Try this:</strong> Choose one manageable study block and repeat it at a consistent time. Track the practice, not perfection.</div><small>Reference: Bhagavad Gita 6.35.</small></article>
+            <article class="wisdom-card"><span class="wisdom-symbol">श</span><p class="eyebrow">VEDĀNTA · LEARNING</p><h2>Śravaṇa · Manana · Nididhyāsana</h2><p>A traditional Vedantic framework often describes learning through listening to a teaching, reflecting on it, and deeply contemplating its meaning.</p><div class="application"><strong>Try this:</strong> Learn a concept, explain it in your own words, then revisit it later without looking at your notes.</div><small>Context: Vedantic teaching tradition.</small></article>
+            <article class="wisdom-card"><span class="wisdom-symbol">ध्या</span><p class="eyebrow">SANSKRIT · ATTENTION</p><h2>Dhyāna <span>ध्यान</span></h2><p>Dhyāna is commonly translated as meditation or sustained contemplation in Indian philosophical traditions.</p><div class="application"><strong>Try this:</strong> Before studying, pause briefly, settle your attention and decide the one task you will work on first.</div><small>Context: Indian philosophical traditions; meanings vary by school.</small></article>
+            <article class="wisdom-card"><span class="wisdom-symbol">स</span><p class="eyebrow">REFLECTION · WELLBEING</p><h2>Santoṣa <span>सन्तोष</span></h2><p>Santoṣa is commonly understood as contentment and is included among the niyamas in Patañjali's Yoga Sūtras.</p><div class="application"><strong>Try this:</strong> At the end of a study session, note one thing you understood and one thing to improve next time.</div><small>Reference: Yoga Sūtras 2.32.</small></article>
+          </div>
+          <div class="wisdom-disclaimer">These nuggets offer cultural and learning context, not medical or psychological treatment. Adapt practices to your needs and circumstances.</div>
+        </section>
+
+        <footer class="page-footer"><span>संयम · SAMYAMA</span><span>Learn with intention. Grow with balance.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
